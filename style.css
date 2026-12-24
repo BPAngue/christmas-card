@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; overflow-x: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  padding: 64px 16px 24px;
+  background: radial-gradient(circle at 50% 40%, #f48fb1, #c2185b 60%, #7a0f42);
+  font-family: 'Kalam', cursive; color: #fff;
+}
+h1 { font: 400 clamp(32px, 8vw, 60px)/1.2 'Sofia', cursive; text-align: center; text-shadow: 0 0 14px #ffd1e3; }
+
+.card { position: relative; width: min(86vw, 360px); height: 500px; cursor: pointer; perspective: 1500px; transition: transform .9s; }
+.inside, .cover { position: absolute; inset: 0; border-radius: 6px; box-shadow: 0 16px 40px #4a002866; }
+.inside {
+  background: #fff0f5; color: #6d1039; padding: 28px 24px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.55;
+}
+.from { margin-top: auto; text-align: right; }
+.cover {
+  transform-origin: left; transition: transform .9s, opacity .5s .3s;
+  background: #f8bbd0 center / cover; border: 10px double #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  color: #880e4f; text-align: center;
+}
+.heart { font-size: 140px; line-height: 1; color: #d81b60; animation: beat 1.4s infinite; }
+.coverText { font: 32px/1.35 'Sofia', cursive; }
+.cover.photo > * { display: none; }
+
+.open .cover { transform: rotateY(-155deg); opacity: 0; pointer-events: none; }
+@media (min-width: 800px) {
+  .card.open { transform: translateX(50%); }
+  .open .cover { opacity: 1; transform: rotateY(-165deg); }
+}
+
+#music { position: fixed; top: 16px; left: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff0f5; color: #c2185b; font-size: 24px; cursor: pointer; z-index: 2; }
+.flake { position: fixed; top: -30px; color: #fff; opacity: .7; pointer-events: none; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes beat { 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.card { height: min(75vh, 620px); }
+.inside { font-size: 16px; }
+#message { white-space: pre-line; }
+.inside { overflow: hidden; }
+#message { flex: 1; min-height: 0; overflow: hidden; }
+.nav { display: flex; justify-content: space-between; align-items: center; }
+.nav button, #next { font: inherit; color: #c2185b; background: none; border: 0; min-width: 64px; cursor: pointer; }
+#next { text-align: right; }
+.tree { width: 170px; }

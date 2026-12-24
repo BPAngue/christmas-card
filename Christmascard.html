@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, my love</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&family=Kalam&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="myAudio" src="static/calm-music.mp3" loop></audio>
+<button id="music" aria-label="Play or pause music">♫</button>
+
+<h1>Merry Christmas,<br><span id="name"></span></h1>
+
+<div class="card" tabindex="0" role="button" aria-label="Open or close the card">
+  <div class="inside">
+    <p id="message"></p>
+    <div class="nav"><button id="back" type="button">‹ Back</button><span id="count"></span><span id="next"></span></div>
+  </div>
+  <div class="cover" id="cover">
+    <svg class="tree" viewBox="0 0 100 120" aria-hidden="true">
+      <path fill="#ad1457" d="M50 14 74 46H62L84 74H68L94 102H6L32 74H16L38 46H26Z"/>
+      <path fill="#6d1039" d="M42 102h16v16H42z"/>
+      <path fill="#ffd54f" d="m50 0 4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>
+      <g fill="#fff"><circle cx="45" cy="40" r="3.5"/><circle cx="57" cy="60" r="3.5"/><circle cx="36" cy="68" r="3.5"/><circle cx="68" cy="88" r="3.5"/><circle cx="46" cy="87" r="3.5"/><circle cx="25" cy="94" r="3.5"/></g>
+    </svg>
+    <div class="coverText">All I want for Christmas<br>is you</div>
+  </div>
+</div>
+
+<p class="hint">Tap the card to open it and turn the pages</p>
+<script src="scripts.js"></script>
+</body>
+</html>
